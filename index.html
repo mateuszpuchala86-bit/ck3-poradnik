@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crusader Kings III — Poradnik dla Początkujących</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lato:wght@300;400;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0D1117;
+    --surface:  #13191F;
+    --surface2: #1C2430;
+    --gold:     #C9A84C;
+    --gold-dim: #8A6E2F;
+    --cream:    #F0DEB8;
+    --muted:    #8A9BAE;
+    --red:      #8B2020;
+    --red-bright:#C03030;
+    --border:   rgba(201,168,76,0.18);
+    --text:     #D8CAB0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  nav {
+    width: 260px;
+    min-width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 2rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-dim) transparent;
+  }
+
+  .nav-logo {
+    padding: 2rem 1.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .nav-logo .crown { font-size: 2rem; }
+
+  .nav-logo h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .nav-section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    padding: 1.2rem 1.5rem 0.4rem;
+  }
+
+  nav a {
+    display: block;
+    padding: 0.5rem 1.5rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    transition: color 0.2s, background 0.2s;
+    border-left: 2px solid transparent;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--cream);
+    background: rgba(201,168,76,0.06);
+    border-left-color: var(--gold);
+  }
+
+  /* ── MAIN ── */
+  main {
+    flex: 1;
+    max-width: 860px;
+    padding: 3rem 3.5rem 6rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    margin-bottom: 4rem;
+    position: relative;
+    padding: 3.5rem 3rem;
+    background: linear-gradient(135deg, #13191F 60%, #1C1408);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '♛';
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 9rem;
+    opacity: 0.04;
+    color: var(--gold);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2px;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-icon {
+    width: 42px; height: 42px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+  }
+
+  p { margin-bottom: 1rem; color: var(--text); }
+  p:last-child { margin-bottom: 0; }
+
+  strong { color: var(--cream); font-weight: 700; }
+
+  /* ── CALLOUT BOXES ── */
+  .tip, .warning, .info {
+    padding: 1rem 1.25rem;
+    border-radius: 3px;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+
+  .tip {
+    background: rgba(201,168,76,0.07);
+    border-left: 3px solid var(--gold);
+  }
+
+  .warning {
+    background: rgba(139,32,32,0.12);
+    border-left: 3px solid var(--red-bright);
+  }
+
+  .info {
+    background: rgba(70,110,160,0.12);
+    border-left: 3px solid #5080B0;
+    color: #A0B8D0;
+  }
+
+  .tip-icon, .warn-icon, .info-icon { font-size: 1rem; margin-top: 0.05rem; flex-shrink: 0; }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.4rem 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.2rem;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--gold-dim); }
+
+  .card-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+
+  .card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    margin: 1.8rem 0;
+    padding-left: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--gold-dim) 80%, transparent);
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline-item::before {
+    content: attr(data-step);
+    position: absolute;
+    left: -2.5rem;
+    top: 0.1rem;
+    width: 22px; height: 22px;
+    background: var(--bg);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    text-align: center;
+    padding-top: 1px;
+  }
+
+  .timeline-item h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.03em;
+  }
+
+  .timeline-item p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  /* ── STAT PILLS ── */
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.2rem 0;
+  }
+
+  .stat-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .stat-pill span:first-child { color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.7rem; display: block; letter-spacing: 0.1em; }
+  .stat-pill span:last-child { color: var(--cream); font-weight: 700; font-size: 0.9rem; }
+
+  /* ── TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.85rem;
+  }
+
+  th {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--gold-dim);
+  }
+
+  td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  tr:hover td { background: rgba(201,168,76,0.03); }
+
+  td:first-child { color: var(--cream); font-weight: 700; width: 140px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    text-align: center;
+    color: var(--gold-dim);
+    margin: 2.5rem 0;
+    font-size: 1rem;
+    letter-spacing: 1rem;
+    opacity: 0.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SCROLL ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 820px) {
+    body { flex-direction: column; }
+    nav { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+    nav a { display: inline-block; padding: 0.3rem 0.8rem; font-size: 0.75rem; }
+    .nav-section-label { display: none; }
+    main { padding: 2rem 1.5rem 4rem; }
+    .hero h1 { font-size: 1.7rem; }
+    .hero { padding: 2rem 1.5rem; }
+    .card-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline::before {
+      animation: growLine 1.2s ease-out forwards;
+    }
+    @keyframes growLine {
+      from { transform: scaleY(0); transform-origin: top; }
+      to   { transform: scaleY(1); transform-origin: top; }
+    }
+    section { animation: fadeUp 0.5s ease both; }
+    section:nth-child(2) { animation-delay: 0.05s; }
+    section:nth-child(3) { animation-delay: 0.1s; }
+    section:nth-child(4) { animation-delay: 0.15s; }
+    section:nth-child(5) { animation-delay: 0.2s; }
+    section:nth-child(6) { animation-delay: 0.25s; }
+    section:nth-child(7) { animation-delay: 0.3s; }
+    section:nth-child(8) { animation-delay: 0.35s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="crown">♛</div>
+    <h2>Crusader Kings III<br>Poradnik Początkującego</h2>
+  </div>
+
+  <div class="nav-section-label">Podstawy</div>
+  <a href="#filozofia">Filozofia gry</a>
+  <a href="#start">Jak zacząć</a>
+  <a href="#interfejs">Interfejs</a>
+  <a href="#cechy">Cechy władcy</a>
+
+  <div class="nav-section-label">Zarządzanie</div>
+  <a href="#ekonomia">Ekonomia</a>
+  <a href="#dyplomacja">Dyplomacja</a>
+  <a href="#feudy">Feudalni poddani</a>
+  <a href="#armia">Armia i wojny</a>
+
+  <div class="nav-section-label">Awans</div>
+  <a href="#decyzje">Decyzje i intrygi</a>
+  <a href="#dziedziczenie">Dziedziczenie</a>
+  <a href="#bledy">Częste błędy</a>
+  <a href="#pierwsze10">Pierwsze 10 kroków</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">♜ Kompletny przewodnik</div>
+    <h1>Rządź, intryguj,<br><span>przetrwaj</span></h1>
+    <p>Crusader Kings III to gra o ludziach, nie o krajach. Twój władca ma osobowość, relacje i sekrety — a każda decyzja zostawia ślad przez pokolenia.</p>
+    <div class="hero-tags">
+      <span class="tag">Strategia dynastyczna</span>
+      <span class="tag">Średniowiecze</span>
+      <span class="tag">Paradox Interactive</span>
+      <span class="tag">Poradnik PL</span>
+    </div>
+  </div>
+
+  <!-- 1. FILOZOFIA -->
+  <section id="filozofia">
+    <div class="section-header">
+      <div class="section-icon">⚜</div>
+      <h2>Filozofia gry — co to właściwie jest?</h2>
+    </div>
+
+    <p>CK3 to gra dynastyczna, nie typowa strategia terytorialna. Nie chodzi o to, żeby mieć największe terytorium na mapie — chodzi o to, żeby <strong>przetrwać i prosperować jako dynastia przez pokolenia</strong>. Twój władca umrze. Pytanie brzmi: czy jego dzieci będą w lepszym położeniu niż on sam?</p>
+
+    <p>Główna pętla rozgrywki wygląda tak: zarządzasz relacjami z poddanymi i sąsiadami, budujesz ekonomię, prowadzisz okazjonalne wojny, wydajesz odpowiednich małżonków i dbasz o to, żeby twój dziedzic był kompetentny. Reszta — intrygi, dwór, tajemnice, religia — to narzędzia do osiągnięcia tych celów.</p>
+
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <div><strong>Kluczowa mentalność:</strong> nie myśl "co chcę zdobyć?", myśl "co zagraża mojej dynastii i jak to neutralizować?". Reaktywna ostrożność wygrywa z agresywną ekspansją szczególnie na początku.</div>
+    </div>
+
+    <p>Gra nie ma jednego warunku zwycięstwa — zbierasz <strong>punkty prestiżu</strong> i <strong>chwały dynastii</strong>, możesz też dążyć do konkretnych celów jak unifikacja Włoch, Cesarstwo Karola Wielkiego czy korona Jerozolimy. Ale każda rozgrywka jest swoją własną historią.</p>
+  </section>
+
+  <!-- 2. START -->
+  <section id="start">
+    <div class="section-header">
+      <div class="section-icon">🗺</div>
+      <h2>Jak zacząć — wybór władcy i scenariusza</h2>
+    </div>
+
+    <p>Gra oferuje kilka dat startowych. Dla początkujących <strong>najlepsza jest rok 1066</strong> — duże królestwa są już ukształtowane, jest wiele gotowych scenariuszy historycznych i dużo materiałów w internecie.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">👑</div>
+        <h3>Hrabia / Jarl</h3>
+        <p>Idealne dla nowicjuszy. Mały obszar, mało poddanych, dużo czasu na naukę mechanik bez przytłaczającego micromanagementu.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏰</div>
+        <h3>Książę / Herzog</h3>
+        <p>Dobry drugi krok. Kilku wasali do zarządzania, realne cele ekspansji, bez presji królewskiej polityki.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚔</div>
+        <h3>Król</h3>
+        <p>Duże wyzwanie dla początkujących. Wiele konfliktów wewnętrznych, skomplikowana dyplomacja. Nie zalecane na start.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>Cesarz</h3>
+        <p>Niemal niemożliwe do ogarnięcia dla nowicjuszy. Zarządzanie dziesiątkami wasali wymaga dobrego opanowania gry.</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="tip-icon">✅</span>
+      <div><strong>Polecany start dla nowicjusza:</strong> Petty King Murchad mac Diarmait w Irlandii (rok 867) lub hrabia Wilhelm Baskijski (1066). Obaj mają stabilną pozycję, jasne cele i nie są od razu atakowani przez potężnych sąsiadów.</div>
+    </div>
+
+    <p>Na ekranie startowym możesz też zobaczyć <strong>"Tutorial" — zrób go.</strong> Trwa około 30 minut i uczy podstawowych mechanik w bezpiecznym środowisku.</p>
+  </section>
+
+  <!-- 3. INTERFEJS -->
+  <section id="interfejs">
+    <div class="section-header">
+      <div class="section-icon">🖥</div>
+      <h2>Interfejs — co gdzie jest</h2>
+    </div>
+
+    <p>Interfejs CK3 może przytłaczać, ale ma logiczną strukturę. Kilka kluczowych miejsc, które musisz znać od razu:</p>
+
+    <table>
+      <tr><th>Element</th><th>Gdzie</th><th>Co robi</th></tr>
+      <tr>
+        <td>Portret władcy</td>
+        <td>Lewy dolny róg</td>
+        <td>Kliknij, żeby zobaczyć cechy, relacje, zdrowie, opinię poddanych</td>
+      </tr>
+      <tr>
+        <td>Pasek zasobów</td>
+        <td>Górny pasek</td>
+        <td>Złoto, prestiż, pobożność, dworski splendor — twoje główne "waluty"</td>
+      </tr>
+      <tr>
+        <td>Rada (Council)</td>
+        <td>Lewy panel lub klawisz F2</td>
+        <td>Pięciu doradców — każdy zarządza inną sferą. Kluczowy ekran.</td>
+      </tr>
+      <tr>
+        <td>Dzierżawcy (Vassals)</td>
+        <td>Kliknij swoje terytorium → Zarządzanie</td>
+        <td>Lista poddanych, ich opinia o tobie i poziom lojalności</td>
+      </tr>
+      <tr>
+        <td>Historia wydarzeń</td>
+        <td>Prawy dolny róg</td>
+        <td>Powiadomienia o tym co się dzieje — czytaj je!</td>
+      </tr>
+      <tr>
+        <td>Menu dynastii</td>
+        <td>Ikona tarczy po lewej</td>
+        <td>Drzewo genealogiczne, legaty dynastii, opcje małżeństw</td>
+      </tr>
+    </table>
+
+    <div class="warning">
+      <span class="warn-icon">⚠</span>
+      <div><strong>Częsty błąd:</strong> ignorowanie powiadomień w prawym dolnym rogu. Gra aktywnie informuje cię o problemach — rosnącym niezadowoleniu wasali, chorobach, okazjach do małżeństwa. Nie przewijaj ich bez czytania.</div>
+    </div>
+
+    <p>Pauza (<strong>Spacja</strong>) jest twoim najlepszym przyjacielem. Gra toczy się w czasie rzeczywistym — pauzuj kiedy tylko potrzebujesz, żeby spokojnie przeanalizować sytuację. Nie ma żadnej kary za częste pauzowanie.</p>
+  </section>
+
+  <!-- 4. CECHY -->
+  <section id="cechy">
+    <div class="section-header">
+      <div class="section-icon">🎭</div>
+      <h2>Cechy i umiejętności władcy</h2>
+    </div>
+
+    <p>Twój władca ma <strong>pięć kluczowych umiejętności</strong>. Każda z nich ma inne zastosowanie i wpływa na inny aspekt gry:</p>
+
+    <div class="stats-row">
+      <div class="stat-pill"><span>⚔ Wojskowość</span><span>Armia & Wojny</span></div>
+      <div class="stat-pill"><span>💬 Dyplomacja</span><span>Relacje & Opinia</span></div>
+      <div class="stat-pill"><span>🧠 Zarządzanie</span><span>Ekonomia & Budynki</span></div>
+      <div class="stat-pill"><span>🔮 Intrygowanie</span><span>Spiski & Sekrety</span></div>
+      <div class="stat-pill"><span>📚 Wiedza</span><span>Technologie & Medycyna</span></div>
+    </div>
+
+    <p><strong>Zarządzanie</strong> jest prawdopodobnie najważniejszą umiejętnością dla nowicjusza — bezpośrednio wpływa na dochody z terytoriów i jest kluczowe na początku, gdy budujesz ekonomię.</p>
+
+    <p>Poza umiejętnościami władca ma <strong>cechy charakteru</strong> (traits). Mogą być pozytywne (Sprawiedliwy, Odważny, Szczery) lub negatywne (Okrutny, Leniwy, Chciwy). Cechy wpływają na opinie innych postaci, dostępne opcje dialogowe i efektywność w różnych dziedzinach.</p>
+
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <div><strong>Jak rozwijać cechy:</strong> Twój władca może "skupić się" na stylu życia (Focus). Wybierz styl pasujący do twoich celów — jeśli budujesz ekonomię, wybierz Management Focus. Jeśli planujesz wojnę — Military Focus. Każdy styl daje dostęp do drzewka umiejętności (Lifestyle Perks).</div>
+    </div>
+
+    <p>Cechy negatywne możesz czasem wyeliminować przez zdarzenia narracyjne lub przez spowiedź u kapelana. Nie zawsze jest to możliwe, ale warto próbować — szczególnie cech obniżających lojalność poddanych.</p>
+  </section>
+
+  <!-- 5. EKONOMIA -->
+  <section id="ekonomia">
+    <div class="section-header">
+      <div class="section-icon">💰</div>
+      <h2>Ekonomia — jak konkretnie zdobywać pieniądze</h2>
+    </div>
+
+    <p>Złoto to podstawa. Bez niego nie utrzymasz armii, nie przekupujesz wrogich baronów i nie budujesz niczego. <strong>Zawsze miej rezerwę co najmniej 100–200 złota</strong> — nie wydawaj wszystkiego na raz. Oto jak to osiągnąć krok po kroku.</p>
+
+    <!-- KROK 1 -->
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold); font-size:0.9rem; letter-spacing:0.08em; margin: 1.8rem 0 0.6rem; text-transform:uppercase;">① Sprawdź swoje posiadłości — to twój fundament</h3>
+
+    <p>Kliknij na swoją prowincję na mapie, a następnie na zamek / miasto w jej centrum. Zobaczysz ekran posiadłości z listą dostępnych <strong>slotów budynków</strong>. Na samym początku większość slotów jest pusta — to stracony potencjał dochodowy.</p>
+
+    <p>Każde twoje terytorium (którym zarządzasz osobiście, nie przez wasala) generuje dochód zależny od dwóch rzeczy: <strong>poziomu budynków</strong> i <strong>umiejętności Zarządzania</strong> twojego władcy. Władca z Zarządzaniem 12 zarobi ze swojej posiadłości dwa razy więcej niż władca z Zarządzaniem 6.</p>
+
+    <div class="tip">
+      <span class="tip-icon">📌</span>
+      <div><strong>Konkretny przykład:</strong> Zaczynasz jako hrabia z jedną prowincją. Twój zamek ma 4 sloty budynków — 2 zajęte (podstawowe zabudowania), 2 puste. Każdy pusty slot to ok. +0,3–0,5 złota miesięcznie po budowie. To mało? Po 5 latach to już dodatkowe 18–30 złota rocznie z jednego terytorium. Przy 3 prowincjach — niemal 100 złota rocznie tylko z budynków.</div>
+    </div>
+
+    <!-- KROK 2 -->
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold); font-size:0.9rem; letter-spacing:0.08em; margin: 1.8rem 0 0.6rem; text-transform:uppercase;">② Co budować i w jakiej kolejności</h3>
+
+    <p>Nie wszystkie budynki są równie wartościowe na początku. Priorytet jest prosty:</p>
+
+    <table>
+      <tr><th>Budynek</th><th>Efekt</th><th>Kiedy budować</th></tr>
+      <tr><td>Farmy i pola</td><td>+dochód z prowincji, +żywność</td><td>Jako pierwsze — zawsze</td></tr>
+      <tr><td>Targi (Markets)</td><td>+dochód z handlu</td><td>Drugie w kolejności</td></tr>
+      <tr><td>Warsztaty (Workshops)</td><td>+dochód z produkcji</td><td>Trzecie</td></tr>
+      <tr><td>Fortyfikacje</td><td>+obronność zamku</td><td>Gdy planujesz obronę lub wojnę</td></tr>
+      <tr><td>Koszary (Barracks)</td><td>+Men-at-Arms</td><td>Gdy chcesz rozbudować armię</td></tr>
+    </table>
+
+    <div class="tip">
+      <span class="tip-icon">📌</span>
+      <div><strong>Konkretny przykład:</strong> Masz 80 złota w skarbcu i +1,2 złota miesięcznie dochodu netto. Budynek farmy kosztuje 150 złota i buduje się 365 dni. Zaczekaj 6 miesięcy, zbierz złoto, postaw farmę — od teraz +0,4 złota miesięcznie więcej na zawsze. Za 3 lata farma "zwraca się" z zyskiem. To długoterminowa inwestycja, nie szybki zarobek.</div>
+    </div>
+
+    <!-- KROK 3 -->
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold); font-size:0.9rem; letter-spacing:0.08em; margin: 1.8rem 0 0.6rem; text-transform:uppercase;">③ Skarbnik w Radzie — daj mu robotę</h3>
+
+    <p>W menu Rady (F2) masz <strong>Skarbnika (Steward)</strong>. Możesz mu przypisać zadanie: <strong>"Collect Taxes"</strong> w jednej z twoich prowincji. Przez czas trwania zadania dochód z tej prowincji rośnie o kilkanaście procent, a Skarbnik zdobywa doświadczenie.</p>
+
+    <p>Wybierz do tej roli kogoś z jak najwyższym <strong>Zarządzaniem (Stewardship)</strong> — najlepiej 14+. Jeśli twój własny Skarbnik ma tylko 8, sprawdź czy na dworze nie ma kogoś lepszego i zmień go na stanowisku.</p>
+
+    <!-- KROK 4 -->
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold); font-size:0.9rem; letter-spacing:0.08em; margin: 1.8rem 0 0.6rem; text-transform:uppercase;">④ Zmień Focus władcy na Zarządzanie</h3>
+
+    <p>W ekranie władcy możesz wybrać <strong>Lifestyle Focus</strong>. Wybierz <strong>Stewardship Focus → Wealth</strong>. To da ci stały bonus do dochodów i dostęp do perków zwiększających zysk z posiadłości. Efekty nie są natychmiastowe, ale po 5–10 latach gry różnica jest znaczna.</p>
+
+    <!-- KROK 5 -->
+    <h3 style="font-family:'Cinzel',serif; color:var(--gold); font-size:0.9rem; letter-spacing:0.08em; margin: 1.8rem 0 0.6rem; text-transform:uppercase;">⑤ Kontroluj wydatki — armia to twój największy koszt</h3>
+
+    <p>W czasie pokoju <strong>rozpuść Men-at-Arms których nie potrzebujesz</strong>. Każdy oddział kosztuje złoto miesięcznie. Levies (pospolite ruszenie) możesz wezwać za darmo kiedy potrzebujesz — nie kosztują nic gdy stoją w domach wasali. Trzymaj Men-at-Arms tylko na stałe gdy jesteś w trakcie konfliktu lub gdy granica jest niebezpieczna.</p>
+
+    <div class="tip">
+      <span class="tip-icon">📌</span>
+      <div><strong>Konkretny przykład — jak wygląda dobra ekonomia po 10 latach gry:</strong> Zaczynasz z +1,5 złota/miesiąc. Po roku budujesz pierwszą farmę. Po 3 latach dodajesz targ. Skarbnik zbiera podatki. Lifestyle daje +10% do dochodów. Po 10 latach masz spokojnie +4–6 złota/miesiąc, czyli 48–72 złota rocznie w czasie pokoju — co pozwala akumulować rezerwę na wojnę lub kolejne budynki bez żadnych długów.</div>
+    </div>
+
+    <div class="warning">
+      <span class="warn-icon">⚠</span>
+      <div><strong>Pułapka kosztów:</strong> Armia kosztuje miesięcznie. Jeśli wystawisz dużą armię i ciągniesz wojnę bez łupów, szybko wpadniesz w długi. Długi generują kary — a kary prowokują buntowników.</div>
+    </div>
+
+    <p>Sprawdzaj regularnie pasek zarządzania dochodami (klikając na złoto na górnym pasku). Powinien pokazywać <strong>zielony plus</strong> — dochody wyższe od wydatków. Jeśli widzisz czerwony minus, najpierw sprawdź koszty armii, potem budynków w budowie, a na końcu — czy wasal nie obciął ci podatków przez złą opinię.</p>
+  </section>
+
+  <!-- 6. DYPLOMACJA -->
+  <section id="dyplomacja">
+    <div class="section-header">
+      <div class="section-icon">🤝</div>
+      <h2>Dyplomacja — buduj sojusze, nie wrogów</h2>
+    </div>
+
+    <p>Dyplomacja w CK3 to głównie <strong>zarządzanie opiniami innych postaci</strong> o tobie. Każda postać ma "Opinion" do ciebie — wartość od -100 do +100. Niska opinia to bunt, sabotaż, wypowiedzenie posłuszeństwa. Wysoka opinia to lojalność, wsparcie w wojnie, pieniądze.</p>
+
+    <p><strong>Jak poprawiać opinie:</strong></p>
+
+    <table>
+      <tr><th>Akcja</th><th>Efekt</th><th>Koszt</th></tr>
+      <tr><td>Uczta (Feast)</td><td>Wszyscy dworzanie +Opinion</td><td>Złoto</td></tr>
+      <tr><td>Prezent (Gift)</td><td>Jedna postać +Opinion</td><td>Złoto</td></tr>
+      <tr><td>Oddaj tytuł</td><td>Dostaje tytuł, jest zadowolony</td><td>Terytorium</td></tr>
+      <tr><td>Sojusz przez małżeństwo</td><td>Trwały sojusz obronny</td><td>Potomek</td></tr>
+      <tr><td>Spełnij żądanie wasala</td><td>Chwilowy +Opinion, akt słabości</td><td>Ustępstwo</td></tr>
+      <tr><td>Ogłoś amnestię</td><td>Kasuje kary Opinion za zbrodnie</td><td>Prestiż</td></tr>
+    </table>
+
+    <p><strong>Sojusze przez małżeństwo</strong> to najlepszy instrument dyplomatyczny. Jeśli twoja córka lub syn wejdą w związek z dzieciećmi sąsiedniego władcy, oboje rządzący automatycznie stają się sojusznikami i mogą wzywać się wzajemnie do wojen obronnych.</p>
+
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <div><strong>Strategia małżeńska:</strong> staraj się wydać wszystkie dzieci w związki z sąsiadami, którzy: (a) są militarnie silniejsi od twoich wrogów, (b) nie graniczą z tobą bezpośrednio (brak konfliktu terytorialnego) lub (c) kontrolują kluczowe przejścia i porty.</div>
+    </div>
+
+    <p><strong>Roszczenia (Claims)</strong> to ważny element dyplomacji. Nie możesz zaatakować kogoś bez powodu — potrzebujesz formalnego roszczenia do jego terytorium. Roszczenia mogą być dziedziczone, zdobyte przez kanclerza, lub kupione od pretendentów. Bez roszczenia = nielegalna wojna = ogromna kara prestiżu i wszyscy wrogowie cię atakują.</p>
+
+    <div class="info">
+      <span class="info-icon">ℹ</span>
+      <div><strong>CB — Casus Belli:</strong> każda wojna wymaga formalnego uzasadnienia (Casus Belli). Sprawdź menu "Zadeklaruj wojnę" — gra sama pokaże, jakie masz dostępne roszczenia i jakie CB możesz użyć.</div>
+    </div>
+  </section>
+
+  <!-- 7. FEUDY -->
+  <section id="feudy">
+    <div class="section-header">
+      <div class="section-icon">🏯</div>
+      <h2>Feudalni poddani — twoja największa słabość</h2>
+    </div>
+
+    <p>W CK3 twoi wasale to potężna siła, której nie możesz ignorować. <strong>Mogą cię obalić, zawiązać przeciwko tobie fakcję i zmusić do ustępstw</strong> — albo zmienić twoją dynastię. Zarządzanie wasalami to serce gry feudalnej.</p>
+
+    <p><strong>Kluczowe zasady zarządzania wasalami:</strong></p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">⚖</div>
+        <h3>Limit bezpośrednich posiadłości</h3>
+        <p>Masz limit tytułów, którymi możesz zarządzać osobiście (Demesne Limit). Jeśli go przekroczysz, dostajesz poważne kary. Resztę musisz oddać wasalom.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">😤</div>
+        <h3>Fakcje buntownicze</h3>
+        <p>Niezadowoleni wasale tworzą fakcje. Kiedy fakcja osiągnie 80% twojej siły militarnej, stawiają ultimatum. Zawsze staraj się rozbijać fakcje zanim się za bardzo rozrosną.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗳</div>
+        <h3>Rada Koronna</h3>
+        <p>Pięciu najsilniejszych wasali zasiada w Radzie. Mają swoje żądania i mogą blokować twoje decyzje. Trzymaj ich w ryzach dobrą relacją.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎖</div>
+        <h3>Podatek i żołnierze</h3>
+        <p>Wasale dają ci podatki i żołnierzy do armii (Levies). Im wyższe Opinion, tym więcej dostajesz. Niezadowolony wasal może odmówić wysłania wojsk.</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <div><strong>Złota zasada wasali:</strong> Nie dawaj jednej osobie zbyt wielu tytułów. Jeśli jeden wasal kontroluje 30% twoich terytoriów, staje się zagrożeniem egzystencjalnym. Rozkładaj tytuły między wiele różnych rodów i rodzin.</div>
+    </div>
+
+    <p>Sprawdzaj regularnie ekran dzierżawców (Vassals) — kto ma ujemną opinię, kto jest w fakcji. Problemy rozwiązuj zanim eskalują. Przekup prezentem, zaproś na dwór, daj stanowisko w radzie — ale działaj wcześnie.</p>
+  </section>
+
+  <!-- 8. ARMIA -->
+  <section id="armia">
+    <div class="section-header">
+      <div class="section-icon">⚔</div>
+      <h2>Armia i wars — kiedy i jak walczyć</h2>
+    </div>
+
+    <p>Armia w CK3 składa się z dwóch części: <strong>Levies</strong> (pospolite ruszenie wasali — duże, tanie, słabe) i <strong>Men-at-Arms</strong> (elitarne jednostki, które utrzymujesz, płatne, silne). Na dłuższą metę to Men-at-Arms wygrywają bitwy.</p>
+
+    <p><strong>Rodzaje jednostek Men-at-Arms:</strong></p>
+
+    <table>
+      <tr><th>Typ</th><th>Siła</th><th>Kontra</th></tr>
+      <tr><td>Piechota ciężka</td><td>Defensywa, siłowe starcia</td><td>Łucznicy</td></tr>
+      <tr><td>Łucznicy</td><td>Dystans, dużo obrażeń</td><td>Piechota ciężka</td></tr>
+      <tr><td>Kawaleria</td><td>Bardzo silna ofensywa</td><td>Piki / włócznicy</td></tr>
+      <tr><td>Oblężnicze</td><td>Szybkie obleganie zamków</td><td>—</td></tr>
+    </table>
+
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <div><strong>Priorytety nowych graczy:</strong> Zacznij od ulepszenia 1–2 rodzajów Men-at-Arms pasujących do twojego terenu (kawaleria na równinach, piechota górska w górach). Nie próbuj mieć wszystkiego naraz — to kosztowne.</div>
+    </div>
+
+    <p><strong>Jak prowadzić wojnę:</strong></p>
+
+    <div class="timeline">
+      <div class="timeline-item" data-step="1">
+        <h4>Sprawdź stosunek sił przed deklaracją</h4>
+        <p>Porównaj rozmiar swoich armii z wrogiem. Atakuj tylko gdy masz przewagę lub silnych sojuszników.</p>
+      </div>
+      <div class="timeline-item" data-step="2">
+        <h4>Wezwij sojuszników</h4>
+        <p>Zaraz po deklaracji wojny, wezwij wszystkich sojuszników (w menu wojny). Nie czekaj — im szybciej dołączą, tym lepiej.</p>
+      </div>
+      <div class="timeline-item" data-step="3">
+        <h4>Niszcz armie, nie tylko oblęgaj</h4>
+        <p>Poczekaj aż wróg wyjdzie w pole i zniszcz jego armię w otwartej bitwie. Wtedy oblężenie zamków idzie bez oporu.</p>
+      </div>
+      <div class="timeline-item" data-step="4">
+        <h4>Oblęgaj stolicę</h4>
+        <p>Zdobycie stolicy wroga daje ogromny wzrost wskaźnika "War Score" — wartości, która decyduje o wyniku negocjacji pokojowych.</p>
+      </div>
+      <div class="timeline-item" data-step="5">
+        <h4>Zakończ wojnę przy 100% War Score</h4>
+        <p>Przy pełnym War Score możesz zażądać wszystkiego co chciałeś uzyskać, plus reparacje. Nie przedłużaj bez potrzeby — armia kosztuje miesięcznie.</p>
+      </div>
+    </div>
+
+    <div class="warning">
+      <span class="warn-icon">⚠</span>
+      <div><strong>Nigdy nie prowadź dwóch wojen jednocześnie</strong> jako początkujący. Podwójny front to przepis na katastrofę. Zakończ jedną wojnę przed rozpoczęciem kolejnej.</div>
+    </div>
+  </section>
+
+  <!-- 9. DECYZJE -->
+  <section id="decyzje">
+    <div class="section-header">
+      <div class="section-icon">🔮</div>
+      <h2>Decyzje, intrygi i zarządzanie dworem</h2>
+    </div>
+
+    <p>Poza wojną i ekonomią, CK3 oferuje bogaty świat narracyjny — <strong>zdarzenia, intrygi, tajemnice i manipulacje</strong>. To tutaj gra nabiera głębi.</p>
+
+    <p><strong>Decyzje (Decisions)</strong> to jednorazowe akcje dostępne przez menu po lewej. Niektóre wymagają spełnienia warunków (posiadanie terytorium, religia, cechy), inne są zawsze dostępne. Sprawdzaj to menu co kilka lat — mogą pojawiać się unikalne okazje.</p>
+
+    <p><strong>Intrygi</strong> to schemat działania oparty na "Hook" (hak) — skompromitujące informacje o innych postaciach. Jeśli masz hak na kogoś, możesz go szantażować: wymusić określone działanie lub uciszenie opozycji. Szpieg (Spymaster) zbiera takie informacje za ciebie.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🗡</div>
+        <h3>Zabójstwo</h3>
+        <p>Możesz zlecić zabójstwo nielubianych postaci. Ryzykowne — jeśli się wyda, zniszczy twoją reputację i sprowokuje wojnę. Używaj tylko w ostateczności.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>Uwięzienie</h3>
+        <p>Uwięź wasala który cię denerwuje. Uwaga: potrzebujesz powodu (zbrodnia, bunt) — przypadkowe uwięzienie mocno obniży opinie wszystkich innych.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💌</div>
+        <h3>Romans / Manipulacja</h3>
+        <p>Możesz uwieść postacie dla uzyskania politycznych korzyści. Sekrety romansu to potem doskonałe haki szantażu.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⛪</div>
+        <h3>Religia i duchowieństwo</h3>
+        <p>Utrzymuj dobrą relację z lokalnym arcybiskupem. Pobożność (Piety) daje dostęp do kościelnych przywilejów i legendy.</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <div><strong>Dwór (Court):</strong> Zapraszaj utalentowanych dworzan — szczególnie tych z wysokimi umiejętnościami w lukach twoich kompetencji. Jeśli twój władca ma niskie Zarządzanie, znajdź nadwornego ekonomistę. Jeśli niskie Wojskowość, zaproś świetnego dowódcę jako Marshala.</div>
+    </div>
+  </section>
+
+  <!-- 10. DZIEDZICZENIE -->
+  <section id="dziedziczenie">
+    <div class="section-header">
+      <div class="section-icon">🧬</div>
+      <h2>Dziedziczenie — dbaj o następcę</h2>
+    </div>
+
+    <p>Twój władca umrze. Choroba, starość, atak w karczmie — CK3 jest nieubłagane. <strong>Twój dziedziic musi być gotowy do rządzenia gdy to się stanie.</strong> Zaniedbanie tego to jeden z najczęstszych błędów nowych graczy.</p>
+
+    <p><strong>Co zrobić z dziedzicem:</strong></p>
+
+    <div class="timeline">
+      <div class="timeline-item" data-step="1">
+        <h4>Wybierz dobrego nauczyciela (Guardian)</h4>
+        <p>Dziecko do 16 roku życia ma opiekuna który kształtuje jego cechy. Wybierz kogoś z wysokimi umiejętnościami — szczególnie w umiejętnościach których ty nie masz.</p>
+      </div>
+      <div class="timeline-item" data-step="2">
+        <h4>Wydaj za mąż / ożeń strategicznie</h4>
+        <p>Małżeństwo dziedzica to sojusz. Szukaj partnerów z wysokimi statystykami (szczególnie Zarządzanie i Dyplomacja), dobrego rodu i sojuszniczej rodziny.</p>
+      </div>
+      <div class="timeline-item" data-step="3">
+        <h4>Daj tytuł podrzędny</h4>
+        <p>Dziedzic jako hrabia czy baron zbiera doświadczenie i reputację. Daje mu to też coś do zarządzania — rozwija statystyki przez zdarzenia.</p>
+      </div>
+      <div class="timeline-item" data-step="4">
+        <h4>Sprawdź system dziedziczenia</h4>
+        <p>Domyślnie dziedziczenie jest Primogeniture (pierworodny). Upewnij się, że twoje prawa dziedziczenia są poprawne i nikt nie sprząta tytułów na skutek podziału.</p>
+      </div>
+    </div>
+
+    <div class="warning">
+      <span class="warn-icon">⚠</span>
+      <div><strong>Partible Inheritance (dziedziczenie podzielne):</strong> Jeśli twoje prawa wymagają podziału tytułów między synów, możesz stracić połowę królestwa przy śmierci. Zmień prawa dziedziczenia na Primogeniture jak najszybciej gdy masz odpowiednią władzę (High Crown Authority).</div>
+    </div>
+
+    <p>Nowy władca przejmując rządy traci część lojalności wasali — to normalne. Przez pierwsze lata po sukcesji unikaj wojen i skup się na odbudowie relacji z dworem.</p>
+  </section>
+
+  <!-- 11. BŁĘDY -->
+  <section id="bledy">
+    <div class="section-header">
+      <div class="section-icon">💀</div>
+      <h2>Częste błędy — czego NIE robić</h2>
+    </div>
+
+    <div class="warning">
+      <span class="warn-icon">⚠</span>
+      <div><strong>Brak zarządzania wasalami:</strong> Ignorowanie fakcji buntowniczych aż do ich ultimatum. Monitoruj Vassals co kilka lat gry.</div>
+    </div>
+
+    <div class="warning">
+      <span class="warn-icon">⚠</span>
+      <div><strong>Wydawanie wszystkiego od razu:</strong> CK3 nagradza cierpliwość. Nie buduj wszystkiego jednocześnie, nie wystawiaj maksymalnej armii bez powodu.</div>
+    </div>
+
+    <div class="warning">
+      <span class="warn-icon">⚠</span>
+      <div><strong>Atakowanie bez sojuszników:</strong> Samodzielna wojna przeciwko komuś silniejszemu to szybki koniec. Zawsze sprawdź, czy wróg nie ma silnych sojuszy.</div>
+    </div>
+
+    <div class="warning">
+      <span class="warn-icon">⚠</span>
+      <div><strong>Zaniedbanie dziedzica:</strong> Dziecko bez opiekuna, bez małżeństwa, bez tytułu — to słaby władca następnego pokolenia. Dziedzic jest ważniejszy niż aktualne kampanie.</div>
+    </div>
+
+    <div class="warning">
+      <span class="warn-icon">⚠</span>
+      <div><strong>Zbyt szybka ekspansja:</strong> Nowe terytoria = nowi wasale, nowe koszty, nowe konflikty. Ekspanduj powoli i daj sobie czas na konsolidację po każdej wojnie.</div>
+    </div>
+
+    <div class="warning">
+      <span class="warn-icon">⚠</span>
+      <div><strong>Ignorowanie zdrowia władcy:</strong> Jeśli władca jest chory, natychmiast wyślij lekarza (physician). Wczesna śmierć bez gotowego dziedzica to katastrofa.</div>
+    </div>
+  </section>
+
+  <!-- 12. PIERWSZE 10 KROKÓW -->
+  <section id="pierwsze10">
+    <div class="section-header">
+      <div class="section-icon">📜</div>
+      <h2>Pierwsze 10 kroków każdej rozgrywki</h2>
+    </div>
+
+    <p>Niezależnie od władcy i daty startowej, ten schemat działania działa niemal zawsze:</p>
+
+    <div class="timeline">
+      <div class="timeline-item" data-step="1">
+        <h4>Pauzuj i oceń sytuację</h4>
+        <p>Przejrzyj ekran wasali, sprawdź dochody, przejrzyj relacje sąsiadów. Nie śpiesz się z żadną decyzją.</p>
+      </div>
+      <div class="timeline-item" data-step="2">
+        <h4>Obsadź Radę</h4>
+        <p>Upewnij się, że na każdym stanowisku w Radzie jest ktoś z wysoką odpowiednią umiejętnością. Dobry Kanclerz i Skarbnik to priorytet.</p>
+      </div>
+      <div class="timeline-item" data-step="3">
+        <h4>Ustaw Focus władcy</h4>
+        <p>Wybierz Lifestyle Focus — najlepiej Stewardship (Zarządzanie) dla ekonomii lub Diplomacy dla nowych graczy szukających stabilności.</p>
+      </div>
+      <div class="timeline-item" data-step="4">
+        <h4>Wyślij kanclerza po roszczenia</h4>
+        <p>Kanclerz może "Fabricate Claims" — fałszować roszczenia do sąsiednich terytoriów. Zacznij od razu — to trwa wiele miesięcy.</p>
+      </div>
+      <div class="timeline-item" data-step="5">
+        <h4>Zorganizuj małżeństwo dzieci</h4>
+        <p>Zakotwicz sojusze przez małżeństwa swoich dzieci z dziedzicami sąsiadów. Zacznij od najstarszego potomka.</p>
+      </div>
+      <div class="timeline-item" data-step="6">
+        <h4>Zbuduj coś na każdym terytorium</h4>
+        <p>Sprawdź posiadłości — jeśli masz miejsce na budowlę, postaw pierwszą farmę lub targi. Ekonomia rośnie wolno, zaczynaj wcześnie.</p>
+      </div>
+      <div class="timeline-item" data-step="7">
+        <h4>Popraw relacje z niezadowolonymi wasalami</h4>
+        <p>Daj prezent lub zorganizuj ucztę. Zainwestuj w tych, którzy mają Opinion poniżej 0 wobec ciebie.</p>
+      </div>
+      <div class="timeline-item" data-step="8">
+        <h4>Poczekaj 2–3 lata, zbierz roszczenia</h4>
+        <p>Nie atakuj pochopnie. Kanclerz potrzebuje czasu. Buduj złoto i armię w spokoju.</p>
+      </div>
+      <div class="timeline-item" data-step="9">
+        <h4>Przeprowadź pierwszą wojnę — małą</h4>
+        <p>Wybierz izolowanego, słabego sąsiada bez silnych sojuszy. Zdobądź jedno terytorium. Naucz się mechaniki wojennej bezpiecznie.</p>
+      </div>
+      <div class="timeline-item" data-step="10">
+        <h4>Konsoliduj i powtarzaj</h4>
+        <p>Po wojnie wróć do kroku 2 i oceń nową sytuację. Taka pętla — stabilizacja, dyplomacja, mała ekspansja — jest kluczem do sukcesu.</p>
+      </div>
+    </div>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <div class="tip">
+      <span class="tip-icon">🏆</span>
+      <div><strong>Najważniejsza rada:</strong> Nie bój się przegrać. Każda rozgrywka, która kończy się katastrofą, uczy cię czegoś nowego. CK3 to gra, w której "historia" każdej kampanii jest warta przeżycia — niezależnie od końca. Zacznij od nowa, z tym czego się nauczyłeś, i rządź lepiej.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Crusader Kings III © Paradox Interactive &nbsp;·&nbsp; Poradnik nieoficjalny &nbsp;·&nbsp; Treści edukacyjne dla graczy</p>
+  </footer>
+
+</main>
+
+<script>
+  // Aktywny link w navie przy scrollowaniu
+  const sections = document.querySelectorAll('section[id], .hero');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
